@@ -50,6 +50,11 @@
                 <a href="#0"><picture><source type="image/webp" srcset="img/carmexloo.webp" /><img class="img-fluid logo" src="img/carmexloo.webp" alt="Logo de Carmex" width="500" height="126" loading="lazy" decoding="async" /></picture></a>
               </div>
             </div>
+            <div class="swiper-slide">
+              <div class="client-logo wow fadeInUp" data-wow-delay=".2s">
+                <img class="img-fluid logo" src="img/palletbox-logo.svg" alt="Logo de Palletbox" width="500" height="93" loading="lazy" decoding="async" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
