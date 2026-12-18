@@ -83,7 +83,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [x] Huasion, WMS y MES en la home, y galería en `/industrias/manufactura/` (datos ficticios, imágenes en `public/img/casos/`)
   - [ ] Confirmar que Huasion autoriza publicar las capturas de su sistema
   - [ ] TMS
-  - [ ] Florería Hortensia
+  - [x] Florería Hortensia (pantalla de pedidos, datos ficticios)
   - [ ] COEXSA
 - [ ] **Artículos SEO** (2 al mes), por ejemplo:
   - [ ] Software a medida vs. ERP comercial
