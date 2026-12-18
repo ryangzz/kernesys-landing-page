@@ -1,6 +1,6 @@
 # Kernesys Landing — guía para Claude
 
-Sitio estático de Kernesys. Netlify sirve directamente `public/` (sin build). El código Vue de `src/` ya no se usa.
+Sitio estático de Kernesys. Netlify sirve directamente `public/` (sin build). El código Vue anterior está respaldado en la rama `vue-backup`.
 
 ## Sitio bilingüe (español / inglés)
 
@@ -24,6 +24,7 @@ Esto incluye textos, secciones nuevas o eliminadas, enlaces, imágenes, estilos 
 | `public/industrias/logistica/` | `public/en/industries/logistics/` |
 | `public/privacidad/` | `public/en/privacy/` |
 | `public/terminos/` | `public/en/terms/` |
+| `public/gracias/` | `public/en/thank-you/` |
 | `public/404.html` | `public/en/404.html` |
 
 ### Cómo se enlazan los pares
@@ -40,10 +41,12 @@ Esto incluye textos, secciones nuevas o eliminadas, enlaces, imágenes, estilos 
 4. Agrega la página a `public/llms.txt` (sección en español y sección en inglés).
 5. Actualiza la tabla de pares de este archivo.
 
+Las páginas con `noindex` (gracias y 404) no van en `sitemap.xml` ni en `llms.txt`.
+
 ### JavaScript
 
 `public/js/main.js` toma sus textos de `STRINGS.es` o `STRINGS.en` según el `<html lang>` de la página. Todo texto nuevo va en los dos idiomas.
 
 ### Caché de CSS y JS
 
-`netlify.toml` sirve `/css/*` y `/js/*` con caché `immutable` de un año. Si cambias `css/landing.css` o `js/main.js`, actualiza el parámetro `?v=AAAAMMDD` en **todas** las páginas que los cargan (ES y EN); si no, los visitantes recurrentes no verán el cambio.
+`netlify.toml` sirve `/css/*` y `/js/*` con caché `immutable` de un año. Si cambias `css/landing.css`, `css/styles-LTR.css` o `js/main.js`, actualiza el parámetro `?v=AAAAMMDD` en **todas** las páginas que los cargan (ES y EN); si no, los visitantes recurrentes no verán el cambio.

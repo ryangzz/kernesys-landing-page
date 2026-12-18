@@ -1,24 +1,17 @@
-# nodesys-landing
+# Kernesys Landing
 
-## Project setup
-```
-npm install
-```
+Sitio estático y bilingüe (español e inglés) de [Kernesys](https://www.kernesys.com). No tiene build: Netlify publica directamente la carpeta `public/`.
 
-### Compiles and hot-reloads for development
+## Verlo en local
+
 ```
-npm run serve
+python3 -m http.server 8000 --directory public
 ```
 
-### Compiles and minifies for production
-```
-npm run build
-```
+Abre <http://localhost:8000>.
 
-### Lints and fixes files
-```
-npm run lint
-```
+## Documentación
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+- `CLAUDE.md`: pares de páginas ES/EN y reglas para editarlas.
+- `TODO.md`: pendientes.
+- La versión anterior en Vue está en la rama `vue-backup`.
