@@ -14,19 +14,19 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [ ] Evento: clic en teléfono (`tel:`)
   - [ ] Evento: clic en correo (`mailto:`)
   - [ ] Agregar los dominios de GA4/GTM a la CSP en `netlify.toml` si hace falta
-- [ ] **Página `/gracias/`** después de enviar el formulario (evento de conversión para Google Ads), con `noindex`
-- [ ] **Quitar promesas absolutas** del texto visible:
-  - [ ] "adaptados al 100%" / "la solución exacta que necesitas" (Software a la medida)
-  - [ ] "sin interrumpir tu operación" (Migración y modernización)
-  - [ ] "alta disponibilidad" (Integración de sistemas y nube; Cloud & DevOps)
-  - [ ] "asegurando entregas puntuales" (slide 3 del hero)
-  - [ ] Revisar la FAQ de soporte ("todos nuestros proyectos incluyen…")
-- [ ] **"Empresa mexicana desde 2019" visible en Nosotros** (hoy solo aparece en la FAQ)
-- [ ] **Enlace a WhatsApp en el footer**, junto al teléfono y el correo
-- [ ] **Imágenes sin WebP**: `LogoLabNova.png` y otras que solo existen en PNG
+- [x] **Página `/gracias/`** después de enviar el formulario (evento de conversión para Google Ads), con `noindex`
+- [x] **Quitar promesas absolutas** del texto visible:
+  - [x] "adaptados al 100%" / "la solución exacta que necesitas" (Software a la medida)
+  - [x] "sin interrumpir tu operación" (Migración y modernización)
+  - [x] "alta disponibilidad" (Integración de sistemas y nube; Cloud & DevOps)
+  - [x] "asegurando entregas puntuales" (slide 3 del hero)
+  - [x] Revisar la FAQ de soporte ("todos nuestros proyectos incluyen…")
+- [x] **"Empresa mexicana desde 2019" visible en Nosotros** (hoy solo aparece en la FAQ)
+- [x] **Enlace a WhatsApp en el footer**, junto al teléfono y el correo
+- [x] **Imágenes sin WebP**: `LogoLabNova.png` y otras que solo existen en PNG
 - [ ] **Caché de CSS/JS**: `netlify.toml` usa `max-age=31536000, immutable` en archivos sin hash.
       Cambiar a una caché corta o versionar los archivos (`styles-LTR.css?v=…`) para que los cambios lleguen a los visitantes recurrentes
-- [ ] **Borrar código Vue que ya no se usa**: `src/`, `vue.config.js`, dependencias de Vue en `package.json`
+- [x] **Borrar código Vue que ya no se usa**: `src/`, `vue.config.js`, dependencias de Vue en `package.json`
       (existe respaldo en la rama `vue-backup`)
 - [ ] (Opcional) Badges de proyectos: `.project-badge` se estira a todo el ancho por el flex; agregar `align-self: flex-start`
 

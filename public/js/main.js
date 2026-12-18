@@ -434,6 +434,9 @@
           form.reset();
           inputs.forEach(syncFilled);
           showStatus(txt.sent, 'success');
+          // Página de gracias: permite medir el envío como conversión.
+          var thanksUrl = form.getAttribute('data-thanks');
+          if (thanksUrl) window.location.assign(thanksUrl);
         })
         .catch(function () {
           showStatus(txt.failed, 'error');
