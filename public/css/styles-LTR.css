@@ -2609,7 +2609,8 @@ body.hard-squared-btns .portfolio-btn {
 }
 
 .compact-case-card .demo-visual {
-  height: 160px;
+  height: auto;
+  aspect-ratio: 2 / 1;
 }
 
 .demo-card h3 {
