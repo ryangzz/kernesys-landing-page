@@ -2176,6 +2176,20 @@ body.hard-squared-btns .portfolio-btn {
   box-shadow: 0 0 0 4px rgba(7, 77, 126, 0.08);
 }
 
+.system-shot {
+  width: 100%;
+  border: 1px solid rgba(7, 77, 126, 0.12);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(7, 77, 126, 0.08);
+}
+
+.system-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .mockup-placeholder {
   background: linear-gradient(180deg, rgba(239, 247, 255, 1), rgba(246, 249, 252, 1));
   border: 1px solid rgba(7, 77, 126, 0.08);
@@ -2366,7 +2380,7 @@ body.hard-squared-btns .portfolio-btn {
 
 .success-case {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(220px, 32%);
   align-items: center;
   gap: 1.75rem;
   background: #ffffff;

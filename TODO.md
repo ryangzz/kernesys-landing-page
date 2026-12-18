@@ -79,7 +79,12 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 - [ ] **Página o sección de proceso de trabajo** (diagnóstico → alcance → sprints → despliegue → soporte)
 - [ ] **Testimonios** con nombre, cargo, empresa y resultado
 - [ ] **Sustituir imágenes de banco** (hero, Nosotros, sello "Best Quality Guarantee") por capturas reales de sistemas, diagramas o fotos del equipo
-- [ ] **Capturas reales** en los espacios de mockup de WMS/TMS/MES y de los casos (Huasion, Florería Hortensia, COEXSA)
+- [ ] **Capturas reales** en los espacios de mockup de la home y de los casos (ES y EN)
+  - [x] Huasion, WMS y MES en la home, y galería en `/industrias/manufactura/` (datos ficticios, imágenes en `public/img/casos/`)
+  - [ ] Confirmar que Huasion autoriza publicar las capturas de su sistema
+  - [ ] TMS
+  - [ ] Florería Hortensia
+  - [ ] COEXSA
 - [ ] **Artículos SEO** (2 al mes), por ejemplo:
   - [ ] Software a medida vs. ERP comercial
   - [ ] Cuánto cuesta desarrollar un ERP o WMS a medida
