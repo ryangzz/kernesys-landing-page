@@ -63,7 +63,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [x] Agregadas al `sitemap.xml` y a `llms.txt`; enlazadas desde las tarjetas de servicios de la home ("Conoce más")
   - [ ] Revisar los textos de cada landing (beneficios, preguntas frecuentes y tecnologías) antes de publicar
   - [ ] Confirmar que el proceso de 5 pasos (diagnóstico → alcance → desarrollo por etapas → puesta en marcha → soporte) refleja cómo trabajan
-  - [ ] Agregar casos o capturas reales a las landings que hoy no tienen (WMS, integraciones, móviles, legacy, logística)
+  - [ ] Agregar casos o capturas reales a las landings que hoy no tienen (integraciones, móviles, legacy); ya tienen: manufactura, logística y WMS
   - [ ] Cuando exista `/gracias/` y GA4, medir los clics de WhatsApp y "Enviar un mensaje" de estas páginas
 - [ ] **`/casos-de-exito/`** con al menos 2 casos documentados (cliente o sector, problema, línea base, solución, implementación, resultado, prueba)
 - [x] **`/nosotros/`**: equipo, trayectoria y metodología
