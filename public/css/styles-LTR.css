@@ -1713,6 +1713,19 @@ body.hard-squared-btns .portfolio-btn {
 .hero-static {
   padding: 0;
 }
+/* Entrada del título: solo se mueve, nunca se oculta, para que se vea desde el primer momento */
+@keyframes heroRise {
+  from {
+    transform: translateY(1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-static .slide-title,
+.hero-static .slide-subtitle {
+  animation: heroRise 0.6s ease-out;
+}
 .hero-static .hero-content {
   position: relative;
   min-width: 100%;

@@ -105,7 +105,8 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 - [ ] **Netlify**: verificar una sola redirección HTTP→HTTPS y www/sin www (dominio principal: `www.kernesys.com`)
 - [ ] **Search Console**: verificar el dominio, enviar `sitemap.xml` y revisar la indexación
 - [ ] **Validar datos estructurados** en la prueba de resultados enriquecidos de Google
-- [ ] **PageSpeed Insights / Lighthouse** en móvil y escritorio (meta: LCP < 2.5 s, INP < 200 ms, CLS < 0.1)
+- [x] **Lighthouse** en móvil y escritorio: LCP ~2 s y CLS 0 en laboratorio
+  - [ ] Revisar el INP con datos reales de visitantes en Search Console (Core Web Vitals)
 - [ ] **Perfil de Empresa de Google**: crear o verificar, con el mismo nombre, teléfono y ubicación que el sitio
 - [ ] **Reseñas auténticas** de clientes
 - [ ] **LinkedIn**: corregir el tipo de empresa ("Public Company") y el tamaño, y publicar contenido semanal

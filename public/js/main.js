@@ -1,6 +1,6 @@
 /* ============================================================
    Kernesys Landing — JavaScript principal (Vanilla JS, sin jQuery)
-   Usa Swiper (carrusel de clientes, se carga bajo demanda) y Splitting (animación de texto).
+   Usa Swiper (carrusel de clientes), que se carga bajo demanda.
    ============================================================ */
 (function () {
   'use strict';
@@ -168,8 +168,8 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', updateHeader, { passive: true });
     if (backTop) backTop.classList.toggle('show', window.scrollY > 50);
-    updateHeader();
-    updateActiveLink();
+    // En el siguiente cuadro: leer posiciones aquí obligaría a calcular el diseño dos veces.
+    window.requestAnimationFrame(function () { updateHeader(); updateActiveLink(); });
   }
 
   /* ===== Animaciones al hacer scroll (reemplaza WOW.js) ===== */
@@ -443,7 +443,6 @@
   }
 
   function init() {
-    if (typeof window.Splitting === 'function') window.Splitting();
     initNavigation();
     initClientsSlider();
     initRevealAnimations();
