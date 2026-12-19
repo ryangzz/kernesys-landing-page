@@ -34,14 +34,14 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 - [ ] **CTA principal en el hero** (ej. "Agendar diagnóstico" → `#contact-us`) y CTA secundaria ("Ver casos y resultados")
 - [ ] **Definir la oferta de entrada** (¿diagnóstico gratuito? ¿sesión de alcance?)
-- [ ] **Reemplazar el carrusel por un hero estático** con un solo mensaje, una prueba y una CTA
+- [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje ("Software a la medida"); falta la CTA (punto de arriba)
 - [ ] **Título y H1**: decidir si se incluye "Monterrey"
       (propuestas del PDF: "Software a la Medida en Monterrey | Kernesys" o "ERP, WMS e Integraciones para Operaciones | Kernesys")
 - [ ] **Posicionamiento**: elegir 2 industrias prioritarias (manufactura, logística, distribución)
-- [ ] **Formulario B2B**: agregar empresa, teléfono/WhatsApp, servicio de interés, problema a resolver,
-      usuarios o sucursales, fecha estimada y presupuesto (opcional); cambiar el botón "Enviar" por "Solicitar diagnóstico"
+- [x] **Formulario B2B**: empresa, teléfono y servicio de interés (opcionales)
+  - [ ] (Opcional) Usuarios o sucursales, fecha estimada y presupuesto; cambiar el botón "Enviar" por "Solicitar diagnóstico"
 - [ ] **Proyectos**: si son demos internas, etiquetarlas como "Demo" o "Concepto"; si son de clientes, agregar cliente o sector, problema, alcance, duración y resultado
-- [ ] **Cifras de contadores** (+60 proyectos, +50 clientes, +15 migraciones): confirmar que son reales y demostrables
+- [x] **Cifras de contadores**: +30 proyectos, +15 clientes, +5 migraciones
 - [x] **Tech Stack**: reducirlo al stack principal y explicar que la tecnología se elige según los requisitos
       (rehecho como 4 pestañas para perfiles no técnicos: Web, Escritorio, Móvil, Analítica e IA)
   - [x] Confirmar las tecnologías de Escritorio (C# / .NET, C++, Java, Python) y de Analítica e IA (Python, "Machine learning", PostgreSQL, MongoDB, Elasticsearch, AWS)
@@ -77,7 +77,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [ ] Confirmar que quien atiende el formulario y WhatsApp puede responder en inglés (los mensajes del sitio en inglés llegan en inglés; el formulario se identifica como "Sitio web Kernesys (EN)")
   - [ ] Volver a enviar `sitemap.xml` en Search Console para que indexe las páginas en inglés
 - [ ] **Página o sección de proceso de trabajo** (diagnóstico → alcance → sprints → despliegue → soporte)
-- [ ] **Testimonios** con nombre, cargo, empresa y resultado
+- [ ] (Pospuesto) **Testimonios** con nombre, cargo, empresa y resultado
 - [ ] **Sustituir imágenes de banco** (hero, Nosotros, sello "Best Quality Guarantee") por capturas reales de sistemas, diagramas o fotos del equipo
 - [ ] **Capturas reales** en los espacios de mockup de la home y de los casos (ES y EN)
   - [x] Huasion, WMS y MES en la home, y galería en `/industrias/manufactura/` (datos ficticios, imágenes en `public/img/casos/`)

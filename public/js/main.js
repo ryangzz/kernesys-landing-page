@@ -1,6 +1,6 @@
 /* ============================================================
    Kernesys Landing — JavaScript principal (Vanilla JS, sin jQuery)
-   Depende solo de: Swiper (sliders) y Splitting (animación de texto).
+   Depende solo de: Swiper (carrusel de clientes) y Splitting (animación de texto).
    ============================================================ */
 (function () {
   'use strict';
@@ -16,13 +16,12 @@
     es: {
       openMenu: 'Abrir menú de navegación',
       backTop: 'Volver arriba',
-      prevSlide: 'Diapositiva anterior',
-      nextSlide: 'Diapositiva siguiente',
       needName: 'Escribe tu nombre',
       needEmail: 'Escribe tu correo',
       needSubject: 'Escribe el asunto',
       needMessage: 'Escribe tu mensaje',
       badEmail: 'Escribe un correo válido',
+      badPhone: 'Escribe un teléfono válido',
       sending: 'Enviando…',
       sent: '¡Gracias! Recibimos tu mensaje y te contactaremos pronto.',
       failed: 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a contacto@kernesys.com.'
@@ -30,13 +29,12 @@
     en: {
       openMenu: 'Open navigation menu',
       backTop: 'Back to top',
-      prevSlide: 'Previous slide',
-      nextSlide: 'Next slide',
       needName: 'Please enter your name',
       needEmail: 'Please enter your email',
       needSubject: 'Please enter a subject',
       needMessage: 'Please enter your message',
       badEmail: 'Please enter a valid email',
+      badPhone: 'Please enter a valid phone number',
       sending: 'Sending…',
       sent: 'Thank you! We received your message and will get back to you soon.',
       failed: 'We couldn’t send your message. Please try again or email us at contacto@kernesys.com.'
@@ -232,38 +230,9 @@
     counters.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ===== Sliders (Swiper) ===== */
-  function initSliders() {
+  /* ===== Carrusel de clientes (Swiper) ===== */
+  function initClientsSlider() {
     if (typeof window.Swiper !== 'function') return;
-
-    var heroEl = $('.hero-swiper-slider .swiper-container');
-    if (heroEl) {
-      // Sin "loop": Swiper clonaría las diapositivas y duplicaría el <h1>.
-      var hero = new window.Swiper(heroEl, {
-        speed: 500,
-        effect: 'fade',
-        fadeEffect: { crossFade: true },
-        autoplay: reduceMotion ? false : { delay: 8000, disableOnInteraction: true }
-      });
-      var last = function () { return hero.slides.length - 1; };
-      var prev = $('.hero-swiper-slider .swiper-button-prev');
-      var next = $('.hero-swiper-slider .swiper-button-next');
-      function stopAutoplay() { if (hero.autoplay && hero.autoplay.running) hero.autoplay.stop(); }
-      if (prev) {
-        makeClickable(prev, txt.prevSlide);
-        prev.addEventListener('click', function () {
-          stopAutoplay();
-          if (hero.isBeginning) hero.slideTo(last()); else hero.slidePrev();
-        });
-      }
-      if (next) {
-        makeClickable(next, txt.nextSlide);
-        next.addEventListener('click', function () {
-          stopAutoplay();
-          if (hero.isEnd) hero.slideTo(0); else hero.slideNext();
-        });
-      }
-    }
 
     var clientsEl = $('.our-clients .swiper-container');
     if (clientsEl) {
@@ -350,6 +319,7 @@
     var rules = [
       { el: $('#user-name', form), msg: txt.needName },
       { el: $('#user-email', form), msg: txt.needEmail, email: true },
+      { el: $('#user-phone', form), phone: true }, // opcional
       { el: $('#msg-subject', form), msg: txt.needSubject },
       { el: $('#msg-text', form), msg: txt.needMessage }
     ];
@@ -374,8 +344,9 @@
         if (!rule.el) return;
         var value = rule.el.value.trim();
         var message = '';
-        if (!value) message = rule.msg;
+        if (!value) message = rule.msg || ''; // sin msg = campo opcional
         else if (rule.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) message = txt.badEmail;
+        else if (rule.phone && value.replace(/\D/g, '').length < 8) message = txt.badPhone;
         setError(rule.el, message);
         if (message && !firstInvalid) firstInvalid = rule.el;
       });
@@ -417,7 +388,8 @@
       if (!validate()) return;
 
       var payload = {};
-      new FormData(form).forEach(function (value, key) { payload[key] = value; });
+      // Los campos opcionales vacíos no se envían.
+      new FormData(form).forEach(function (value, key) { if (value !== '') payload[key] = value; });
 
       setLoading(true);
       fetch(form.getAttribute('action'), {
@@ -454,7 +426,7 @@
   function init() {
     if (typeof window.Splitting === 'function') window.Splitting();
     initNavigation();
-    initSliders();
+    initClientsSlider();
     initRevealAnimations();
     initCounters();
     initStackTabs();

@@ -344,7 +344,7 @@
   <!-- ===== CSS crítico ===== -->
   <link rel="stylesheet" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" href="/css/fonts-nunito.css" />
-  <link rel="stylesheet" href="/css/styles-LTR.css?v=20261218b" />
+  <link rel="stylesheet" href="/css/styles-LTR.css?v=20261218c" />
   <!-- ===== CSS no crítico (no bloquea el renderizado) ===== -->
   <link rel="stylesheet" href="/css/all.min.css" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="/css/animate.css" media="print" onload="this.media='all'" />
@@ -551,8 +551,6 @@
     /* ===== Accesibilidad ===== */
     .menu-toggler-btn:focus-visible,
     .back-to-top:focus-visible,
-    .swiper-button-prev:focus-visible,
-    .swiper-button-next:focus-visible,
     .faq-question:focus-visible { outline:3px solid #0a6bab; outline-offset:3px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
@@ -626,9 +624,9 @@
   </header>
 
   <!-- ============================================================ -->
-  <!-- Hero Slider                                                  -->
+  <!-- Hero                                                         -->
   <!-- ============================================================ -->
-  <section class="page-hero hero-swiper-slider d-flex align-items-center" id="page-hero">
+  <section class="page-hero hero-static d-flex align-items-center" id="page-hero">
     <div class="social-icons">
       <div class="sc-wraper dir-row sc-flat">
         <ul class="sc-list">
@@ -647,109 +645,33 @@
         </ul>
       </div>
     </div>
-    <div class="slider swiper-container">
-      <div class="text-center swiper-wrapper">
-        <!-- Slide 1 -->
-        <div class="swiper-slide">
-          <div class="slide-content">
-            <div class="slider-bg">
-              <div class="overlay-color"></div>
-              <picture>
-                <source type="image/webp" media="(max-width: 768px)" srcset="/img/slide1-mobile.webp" />
-                <source type="image/webp" srcset="/img/slide1.webp" />
-                <img class="slider-bg-img" src="/img/slide1.jpg"
-                  alt="Kernesys - Custom software to grow your business in Monterrey"
-                  width="1920" height="1281" loading="eager" fetchpriority="high" decoding="async" />
-              </picture>
-            </div>
-            <div class="container">
-              <div class="hero-text-area">
-                <div class="row justify-content-center">
-                  <div class="mx-auto col-12 col-lg-8">
-                    <h1 class="slide-title" data-splitting="words">
-                      Custom software to <span class="hollow-text">power</span> your business.
-                    </h1>
-                  </div>
-                  <div class="mx-auto col-9 col-md-10 col-lg-8">
-                    <p class="slide-subtitle narrow-centerd-text" data-splitting="words">
-                      We build tailored solutions that fit your needs,
-                      optimizing your processes and boosting your operational efficiency.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Slide 2 -->
-        <div class="swiper-slide">
-          <div class="slide-content">
-            <div class="slider-bg">
-              <div class="overlay-color"></div>
-              <picture>
-                <source type="image/webp" media="(max-width: 768px)" srcset="/img/slide2-mobile.webp" />
-                <source type="image/webp" srcset="/img/slide2.webp" />
-                <img class="slider-bg-img" src="/img/slide2.jpg"
-                  alt="Kernesys - Efficient, phased system migrations"
-                  width="1920" height="1281" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="container">
-              <div class="hero-text-area">
-                <div class="row justify-content-center">
-                  <div class="mx-auto col-12 col-lg-8">
-                    <h2 class="slide-title" data-splitting="words">
-                      <span class="hollow-text">Efficient</span>, phased migrations
-                    </h2>
-                  </div>
-                  <div class="mx-auto col-9 col-md-10 col-lg-8">
-                    <p class="slide-subtitle narrow-centerd-text" data-splitting="words">
-                      Upgrade your systems to new technologies. We plan every migration in phases to reduce risk to your operation.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Slide 3 -->
-        <div class="swiper-slide">
-          <div class="slide-content">
-            <div class="slider-bg">
-              <div class="overlay-color"></div>
-              <picture>
-                <source type="image/webp" media="(max-width: 768px)" srcset="/img/slide3-mobile.webp" />
-                <source type="image/webp" srcset="/img/slide3.webp" />
-                <img class="slider-bg-img" src="/img/slide3.jpg"
-                  alt="Kernesys - Professional, high-quality management of software projects"
-                  width="1920" height="1280" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="container">
-              <div class="hero-text-area">
-                <div class="row justify-content-center">
-                  <div class="mx-auto col-12 col-lg-8">
-                    <h2 class="slide-title wow fadeInUp" data-splitting="words">
-                      <span class="hollow-text">Professional</span>, high-quality project management
-                    </h2>
-                  </div>
-                  <div class="mx-auto col-9 col-md-10 col-lg-8">
-                    <p class="slide-subtitle narrow-centerd-text" data-splitting="words">
-                      End-to-end management of technology projects with agile methodologies,
-                      with visible progress and constant communication at every stage.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="text-center hero-content">
+      <div class="slider-bg">
+        <div class="overlay-color"></div>
+        <picture>
+          <source type="image/webp" media="(max-width: 768px)" srcset="/img/slide1-mobile.webp" />
+          <source type="image/webp" srcset="/img/slide1.webp" />
+          <img class="slider-bg-img" src="/img/slide1.jpg"
+            alt="Kernesys - Custom software to grow your business in Monterrey"
+            width="1920" height="1281" loading="eager" fetchpriority="high" decoding="async" />
+        </picture>
       </div>
-      <div class="swiper-button-prev wow fadeInUp" data-wow-delay=".4s">
-        <div class="left-arrow"><i class="fas fa-arrow-left icon" aria-hidden="true"></i></div>
-      </div>
-      <div class="swiper-button-next wow fadeInUp" data-wow-delay=".4s">
-        <div class="right-arrow"><i class="fas fa-arrow-right icon" aria-hidden="true"></i></div>
+      <div class="container">
+        <div class="hero-text-area">
+          <div class="row justify-content-center">
+            <div class="mx-auto col-12 col-lg-8">
+              <h1 class="slide-title" data-splitting="words">
+                Custom software to <span class="hollow-text">power</span> your business.
+              </h1>
+            </div>
+            <div class="mx-auto col-9 col-md-10 col-lg-8">
+              <p class="slide-subtitle narrow-centerd-text" data-splitting="words">
+                We build tailored solutions that fit your needs,
+                optimizing your processes and boosting your operational efficiency.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1086,7 +1008,7 @@
                     <div class="stat-box">
                       <p class="stat-num">
                         <span class="sign">+</span>
-                        <span class="counter" data-from="10" data-to="60" data-speed="3000">60</span>
+                        <span class="counter" data-from="0" data-to="30" data-speed="3000">30</span>
                       </p>
                       <p class="stat-desc mb-2">Projects</p>
                     </div>
@@ -1095,7 +1017,7 @@
                     <div class="stat-box">
                       <p class="stat-num">
                         <span class="sign">+</span>
-                        <span class="counter" data-from="25" data-to="50" data-speed="3000">50</span>
+                        <span class="counter" data-from="0" data-to="15" data-speed="3000">15</span>
                       </p>
                       <p class="stat-desc mb-2">Clients</p>
                     </div>
@@ -1104,7 +1026,7 @@
                     <div class="stat-box">
                       <p class="stat-num">
                         <span class="sign">+</span>
-                        <span class="counter" data-from="0" data-to="15" data-speed="3000">15</span>
+                        <span class="counter" data-from="0" data-to="5" data-speed="3000">5</span>
                       </p>
                       <p class="stat-desc mb-2">Migrations</p>
                     </div>
@@ -1834,7 +1756,40 @@
                     <span class="b-border"></span><span class="error-msg" aria-live="polite"></span>
                   </div>
                 </div>
-                <div class="col-12 col-lg-12">
+                <div class="col-12 col-lg-6">
+                  <div class="input-wraper">
+                    <input class="text-input" id="user-company" name="company" type="text" autocomplete="organization" maxlength="160">
+                    <label for="user-company">Company</label>
+                    <span class="b-border"></span><span class="error-msg" aria-live="polite"></span>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="input-wraper">
+                    <input class="text-input" id="user-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                    <label for="user-phone">Phone</label>
+                    <span class="b-border"></span><span class="error-msg" aria-live="polite"></span>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="input-wraper">
+                    <select class="text-input" id="user-service" name="service">
+                      <option value=""></option>
+                      <option>Custom software</option>
+                      <option>ERP, CRM or e-commerce</option>
+                      <option>WMS (warehouses)</option>
+                      <option>TMS (transportation)</option>
+                      <option>MES (production)</option>
+                      <option>Process automation</option>
+                      <option>Mobile app</option>
+                      <option>Systems integration and cloud</option>
+                      <option>Migration or modernization</option>
+                      <option>Other / not sure yet</option>
+                    </select>
+                    <label for="user-service">Service of interest</label>
+                    <span class="b-border"></span><span class="error-msg" aria-live="polite"></span>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
                   <div class="input-wraper">
                     <input class="text-input" id="msg-subject" name="subject" type="text" maxlength="160" required>
                     <label for="msg-subject">Subject<span class="req">*</span></label>
@@ -1962,7 +1917,7 @@
   <!-- ===== Scripts (todos diferidos; sin jQuery) ===== -->
   <script src="/js/swiper.min.js" defer></script>
   <script src="/js/splitting.min.js" defer></script>
-  <script src="/js/main.js?v=20261218" defer></script>
+  <script src="/js/main.js?v=20261218c" defer></script>
 </body>
 
 </html>
