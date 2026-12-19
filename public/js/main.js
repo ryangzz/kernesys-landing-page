@@ -1,6 +1,6 @@
 /* ============================================================
    Kernesys Landing — JavaScript principal (Vanilla JS, sin jQuery)
-   Depende solo de: Swiper (carrusel de clientes) y Splitting (animación de texto).
+   Usa Swiper (carrusel de clientes, se carga bajo demanda) y Splitting (animación de texto).
    ============================================================ */
 (function () {
   'use strict';
@@ -230,12 +230,16 @@
     counters.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ===== Carrusel de clientes (Swiper) ===== */
+  /* ===== Carrusel de clientes (Swiper) =====
+     Swiper se descarga solo al acercarse a la sección: no frena la carga inicial. */
   function initClientsSlider() {
-    if (typeof window.Swiper !== 'function') return;
-
     var clientsEl = $('.our-clients .swiper-container');
-    if (clientsEl) {
+    if (!clientsEl) return;
+
+    function start() {
+      if (typeof window.Swiper !== 'function') return;
+      // El modo "loop" duplica los logos; sin .wow las copias no quedan ocultas.
+      $$('.wow', clientsEl).forEach(function (el) { el.classList.remove('wow'); });
       new window.Swiper(clientsEl, {
         speed: 600,
         loop: true,
@@ -246,6 +250,21 @@
         breakpoints: { 991: { slidesPerView: 3, spaceBetween: 20 } }
       });
     }
+
+    function load() {
+      var script = doc.createElement('script');
+      script.src = '/js/swiper.min.js';
+      script.onload = start;
+      doc.body.appendChild(script);
+    }
+
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: '800px 0px' });
+    observer.observe(clientsEl);
   }
 
   /* ===== Filtros genéricos (Tech Stack y Proyectos) ===== */
