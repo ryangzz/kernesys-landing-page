@@ -31,31 +31,31 @@ Template Description:    multipurpose HTML5 landing pages Templates
 ===*/
 /* 01- start global, helper classes , Components Rules*/
 /*========== Start Global Rules ==========*/
-.hero-swiper-slider .swiper-slide-active .slide-title.splitting .char, .page-hero .hero-text-area .hero-title.splitting .char .char, .section-heading .section-title.splitting.animated .char,
-.hero-swiper-slider .swiper-slide-active .slide-title.splitting .word,
+.hero-static .slide-title.splitting .char, .page-hero .hero-text-area .hero-title.splitting .char .char, .section-heading .section-title.splitting.animated .char,
+.hero-static .slide-title.splitting .word,
 .page-hero .hero-text-area .hero-title.splitting .char .word,
 .section-heading .section-title.splitting.animated .word {
   opacity: 0;
   animation: fadeInUp 0.5s forwards ease-in-out;
 }
-.hero-swiper-slider .swiper-slide-active .slide-title.splitting .char, .page-hero .hero-text-area .hero-title.splitting .char .char, .section-heading .section-title.splitting.animated .char {
+.hero-static .slide-title.splitting .char, .page-hero .hero-text-area .hero-title.splitting .char .char, .section-heading .section-title.splitting.animated .char {
   animation-delay: calc(0.5s + 0.03s * var(--char-index));
 }
-.hero-swiper-slider .swiper-slide-active .slide-title.splitting .word, .page-hero .hero-text-area .hero-title.splitting .char .word, .section-heading .section-title.splitting.animated .word {
+.hero-static .slide-title.splitting .word, .page-hero .hero-text-area .hero-title.splitting .char .word, .section-heading .section-title.splitting.animated .word {
   animation-delay: calc(0.5s + 0.08s * var(--word-index));
 }
 
-.hero-swiper-slider .swiper-slide-active .slide-subtitle.splitting .char, .page-hero .hero-text-area .hero-subtitle.splitting .char, .section-heading .section-subtitle.splitting.animated .char,
-.hero-swiper-slider .swiper-slide-active .slide-subtitle.splitting .word,
+.hero-static .slide-subtitle.splitting .char, .page-hero .hero-text-area .hero-subtitle.splitting .char, .section-heading .section-subtitle.splitting.animated .char,
+.hero-static .slide-subtitle.splitting .word,
 .page-hero .hero-text-area .hero-subtitle.splitting .word,
 .section-heading .section-subtitle.splitting.animated .word {
   opacity: 0;
   animation: fadeInUp 0.5s forwards ease-in-out;
 }
-.hero-swiper-slider .swiper-slide-active .slide-subtitle.splitting .char, .page-hero .hero-text-area .hero-subtitle.splitting .char, .section-heading .section-subtitle.splitting.animated .char {
+.hero-static .slide-subtitle.splitting .char, .page-hero .hero-text-area .hero-subtitle.splitting .char, .section-heading .section-subtitle.splitting.animated .char {
   animation-delay: calc(1s + 0.001s * var(--char-index));
 }
-.hero-swiper-slider .swiper-slide-active .slide-subtitle.splitting .word, .page-hero .hero-text-area .hero-subtitle.splitting .word, .section-heading .section-subtitle.splitting.animated .word {
+.hero-static .slide-subtitle.splitting .word, .page-hero .hero-text-area .hero-subtitle.splitting .word, .section-heading .section-subtitle.splitting.animated .word {
   animation-delay: calc(1s + 0.001s * var(--word-index));
 }
 
@@ -1710,10 +1710,10 @@ body.hard-squared-btns .portfolio-btn {
   transform: translate(-50%, -50%);
 }
 
-.hero-swiper-slider {
+.hero-static {
   padding: 0;
 }
-.hero-swiper-slider .swiper-slide {
+.hero-static .hero-content {
   position: relative;
   min-width: 100%;
   min-height: 100vh;
@@ -1722,7 +1722,7 @@ body.hard-squared-btns .portfolio-btn {
   align-items: center;
   justify-content: center;
 }
-.hero-swiper-slider .slider-bg {
+.hero-static .slider-bg {
   position: absolute;
   top: 0;
   left: 0;
@@ -1730,83 +1730,16 @@ body.hard-squared-btns .portfolio-btn {
   height: 100%;
   z-index: -1;
 }
-.hero-swiper-slider .slider-bg .overlay-color {
+.hero-static .slider-bg .overlay-color {
   z-index: 1;
   opacity: 0.5;
 }
-.hero-swiper-slider .slider-bg .slider-bg-img {
+.hero-static .slider-bg .slider-bg-img {
   max-width: 100%;
   min-height: 100vh;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.hero-swiper-slider .cta-links-area .cta-link,
-.hero-swiper-slider .cta-links-area .play-video-btn,
-.hero-swiper-slider .cta-links-area .btn-store {
-  transform: translateY(3rem);
-  visibility: hidden;
-  opacity: 0;
-  transition: all 0.5s ease-in-out 0s;
-  transition-delay: 0.5s;
-}
-.hero-swiper-slider .cta-links-area .cta-link:last-child,
-.hero-swiper-slider .cta-links-area .play-video-btn:last-child,
-.hero-swiper-slider .cta-links-area .btn-store:last-child {
-  transition-delay: 0.8s;
-}
-.hero-swiper-slider .swiper-button-prev,
-.hero-swiper-slider .swiper-button-next {
-  background-image: none;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  color: #fff;
-  background: rgba(7, 114, 126, 0.8);
-  cursor: pointer;
-  transition: all 0.3s ease-in-out 0s;
-  background-color: transparent;
-  color: #fff;
-  border: 2px solid #fff;
-  outline: none;
-}
-.hero-swiper-slider .swiper-button-prev:hover,
-.hero-swiper-slider .swiper-button-next:hover {
-  background-color: #074d7e;
-}
-.hero-swiper-slider .swiper-button-prev:hover,
-.hero-swiper-slider .swiper-button-next:hover {
-  background-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
-}
-.hero-swiper-slider .swiper-button-prev {
-  left: 3rem;
-  right: auto;
-}
-@media (max-width: 575px) {
-  .hero-swiper-slider .swiper-button-prev {
-    left: 10px;
-  }
-}
-.hero-swiper-slider .swiper-button-next {
-  left: auto;
-  right: 3rem;
-}
-@media (max-width: 575px) {
-  .hero-swiper-slider .swiper-button-next {
-    right: 10px;
-  }
-}
-.hero-swiper-slider .swiper-slide-active .cta-links-area .cta-link,
-.hero-swiper-slider .swiper-slide-active .cta-links-area .play-video-btn,
-.hero-swiper-slider .swiper-slide-active .cta-links-area .btn-store {
-  transform: translateY(0);
-  visibility: visible;
-  opacity: 1;
 }
 
 .particles-js {
@@ -3754,6 +3687,8 @@ body.hard-squared-btns .portfolio-btn {
 /*  14- End testimonials Section   */
 /*   15- Start contact-us Section  */
 .main-form-wraper input[type=email]:focus ~ label,
+.main-form-wraper input[type=tel]:focus ~ label,
+.main-form-wraper select:focus ~ label,
 .main-form-wraper input[type=text]:focus ~ label,
 .main-form-wraper input[type=password]:focus ~ label,
 .main-form-wraper input[type=url]:focus ~ label,
@@ -3776,6 +3711,8 @@ body.hard-squared-btns .portfolio-btn {
   margin-bottom: 3rem;
 }
 .main-form-wraper .input-wraper.has-text input[type=email],
+.main-form-wraper .input-wraper.has-text input[type=tel],
+.main-form-wraper .input-wraper.has-text select,
 .main-form-wraper .input-wraper.has-text input[type=text],
 .main-form-wraper .input-wraper.has-text input[type=password],
 .main-form-wraper .input-wraper.has-text input[type=url],
@@ -3851,6 +3788,8 @@ body.hard-squared-btns .portfolio-btn {
   cursor: pointer;
 }
 .main-form-wraper input[type=email],
+.main-form-wraper input[type=tel],
+.main-form-wraper select,
 .main-form-wraper input[type=text],
 .main-form-wraper input[type=password],
 .main-form-wraper input[type=url],
@@ -3868,6 +3807,8 @@ body.hard-squared-btns .portfolio-btn {
   color: #333;
 }
 .main-form-wraper input[type=email]:focus,
+.main-form-wraper input[type=tel]:focus,
+.main-form-wraper select:focus,
 .main-form-wraper input[type=text]:focus,
 .main-form-wraper input[type=password]:focus,
 .main-form-wraper input[type=url]:focus,
@@ -3877,6 +3818,8 @@ body.hard-squared-btns .portfolio-btn {
   background-color: rgba(7, 114, 126, 0.35);
 }
 .main-form-wraper input[type=email]:focus ~ .b-border,
+.main-form-wraper input[type=tel]:focus ~ .b-border,
+.main-form-wraper select:focus ~ .b-border,
 .main-form-wraper input[type=text]:focus ~ .b-border,
 .main-form-wraper input[type=password]:focus ~ .b-border,
 .main-form-wraper input[type=url]:focus ~ .b-border,
@@ -3896,6 +3839,18 @@ body.hard-squared-btns .portfolio-btn {
 }
 .main-form-wraper textarea {
   min-height: 8rem;
+}
+.main-form-wraper select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3rem;
+  padding-right: 2.5rem;
+  border-radius: 0;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23074d7e' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.75rem center/12px 8px;
+}
+.main-form-wraper select ~ label {
+  pointer-events: none;
 }
 .main-form-wraper .keep-me-logged-in {
   position: relative;
@@ -4473,6 +4428,8 @@ body.dark-theme .main-form-wraper .lbl-for-checkbox {
   color: #f1f1f1;
 }
 body.dark-theme .main-form-wraper input[type=email],
+body.dark-theme .main-form-wraper input[type=tel],
+body.dark-theme .main-form-wraper select,
 body.dark-theme .main-form-wraper input[type=text],
 body.dark-theme .main-form-wraper input[type=password],
 body.dark-theme .main-form-wraper input[type=url],
