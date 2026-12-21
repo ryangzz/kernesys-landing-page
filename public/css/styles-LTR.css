@@ -1730,10 +1730,93 @@ body.hard-squared-btns .portfolio-btn {
   position: relative;
   min-width: 100%;
   min-height: 100vh;
-  height: 100vh;
+  /* Crece si el contenido no cabe (pantallas bajas); el padding deja libre el navbar */
+  padding: 100px 0 60px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* El H1 de la home es más largo que el de las demás páginas con .page-hero */
+.hero-static .hero-text-area .slide-title {
+  font-size: 3.5rem;
+}
+@media (max-width: 991px) {
+  .hero-static .hero-text-area .slide-title {
+    font-size: 2.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero-static .hero-text-area .slide-title {
+    font-size: 2.1rem;
+  }
+}
+
+/* ===== Botones de acción del hero (WhatsApp y formulario) ===== */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  animation: heroRise 0.6s ease-out;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.hero-btn:hover,
+.hero-btn:focus-visible {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.hero-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.hero-btn .fab {
+  font-size: 1.35rem;
+}
+/* Verde oscuro de WhatsApp: el texto blanco cumple el contraste AA */
+.hero-btn-wa {
+  background-color: #107c41;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(16, 124, 65, 0.35);
+}
+.hero-btn-wa:hover,
+.hero-btn-wa:focus-visible {
+  background-color: #0e6e3a;
+  color: #fff;
+}
+.hero-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #fff;
+}
+.hero-btn-ghost:hover,
+.hero-btn-ghost:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+@media (max-width: 575px) {
+  /* Apilados y centrados: si ocupan todo el ancho, el botón flotante de WhatsApp los tapa */
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media (max-width: 359px) {
+  .hero-btn {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
 }
 .hero-static .slider-bg {
   position: absolute;

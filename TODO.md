@@ -33,12 +33,13 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 ## 2. Decisiones pendientes (negocio / diseño)
 
-- [ ] **CTA principal en el hero** (ej. "Agendar diagnóstico" → `#contact-us`) y CTA secundaria ("Ver casos y resultados")
+- [x] **CTA principal en el hero**: "Platiquemos por WhatsApp" y secundaria "Enviar un mensaje" → `#contact-us` (ES y EN)
+  - [ ] Cambiar el texto del botón y del mensaje de WhatsApp cuando se defina la oferta de entrada
 - [ ] **Definir la oferta de entrada** (¿diagnóstico gratuito? ¿sesión de alcance?)
-- [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje ("Software a la medida"); falta la CTA (punto de arriba)
-- [ ] **Título y H1**: decidir si se incluye "Monterrey"
-      (propuestas del PDF: "Software a la Medida en Monterrey | Kernesys" o "ERP, WMS e Integraciones para Operaciones | Kernesys")
-- [ ] **Posicionamiento**: elegir 2 industrias prioritarias (manufactura, logística, distribución)
+- [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje y CTA
+- [x] **Título y H1 con "Monterrey"**: "Software a la Medida para Manufactura y Logística en Monterrey | KERNESYS"
+      (distinto del título de `/software-a-medida-monterrey/` para que la home y esa landing no compitan por la misma búsqueda)
+- [x] **Posicionamiento**: manufactura y logística, con Monterrey como mercado prioritario (título, H1, metadatos, JSON-LD y `llms.txt`)
 - [x] **Formulario B2B**: empresa, teléfono y servicio de interés (opcionales)
   - [ ] (Opcional) Usuarios o sucursales, fecha estimada y presupuesto; cambiar el botón "Enviar" por "Solicitar diagnóstico"
 - [x] **Proyectos**: la home muestra solo proyectos reales (Huasion, LabNOVA, Florería Hortensia y COEXSA)
@@ -80,7 +81,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [ ] Confirmar que quien atiende el formulario y WhatsApp puede responder en inglés (los mensajes del sitio en inglés llegan en inglés; el formulario se identifica como "Sitio web Kernesys (EN)")
   - [ ] Volver a enviar `sitemap.xml` en Search Console para que indexe las páginas en inglés
 - [ ] **Página o sección de proceso de trabajo** (diagnóstico → alcance → sprints → despliegue → soporte)
-- [ ] (Pospuesto) **Testimonios** con nombre, cargo, empresa y resultado
+- [ ] (Pospuesto) **Testimonios** con nombre, cargo, empresa y resultado. Toda la prueba social (casos, testimonios, reseñas) se pospone por ahora
 - [ ] **Sustituir imágenes de banco** (hero, Nosotros, sello "Best Quality Guarantee") por capturas reales de sistemas, diagramas o fotos del equipo
 - [ ] **Capturas reales** en los espacios de mockup de la home y de los casos (ES y EN)
   - [x] Huasion, WMS y MES en la home, y galería en `/industrias/manufactura/` (datos ficticios, imágenes en `public/img/casos/`)
@@ -113,6 +114,8 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 - [ ] **Perfil de Empresa de Google**: crear o verificar, con el mismo nombre, teléfono y ubicación que el sitio
 - [ ] **Reseñas auténticas** de clientes
 - [ ] **LinkedIn**: corregir el tipo de empresa ("Public Company") y el tamaño, y publicar contenido semanal
+- [x] **Origen del lead en el formulario**: `analytics.js` guarda UTM, `gclid`/`fbclid`/`msclkid`, sitio de referencia y página de llegada (`localStorage`, 90 días, último clic no directo) y `main.js` los envía con el formulario, con un resumen en `lead_source` ("google / cpc", "google / organic", "(direct) / (none)"). Mencionado en el Aviso de Privacidad (ES y EN)
+  - [ ] Usar UTM en todos los enlaces de campañas, LinkedIn y correos (ej. `?utm_source=linkedin&utm_medium=social&utm_campaign=...`)
 - [ ] **CRM o registro de leads** con origen y estado
 - [ ] **Google Ads (Search)**: solo después de tener CTA, landing pages, casos y medición.
       Campañas por servicio y palabras negativas (empleo, curso, gratis, tutorial…)

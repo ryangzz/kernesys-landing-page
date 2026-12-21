@@ -1,6 +1,6 @@
 # Kernesys
 
-> Consultora mexicana de desarrollo de software a la medida con sede en Monterrey, Nuevo León. Desarrolla soluciones WMS, TMS y MES, sistemas ERP y CRM, integraciones y automatización de procesos para empresas en México, Latinoamérica y Estados Unidos. Opera desde 2019.
+> Consultora mexicana de desarrollo de software a la medida con sede en Monterrey, Nuevo León, enfocada en empresas de manufactura y logística. Desarrolla soluciones WMS, TMS y MES, sistemas ERP y CRM, integraciones y automatización de procesos para empresas en México, Latinoamérica y Estados Unidos. Opera desde 2019.
 
 ## Servicios principales
 - Desarrollo de software a la medida
@@ -53,6 +53,7 @@ Las soluciones TMS pueden apoyar a las empresas en el control de información, e
 - [Términos de Uso](https://kernesys.com/terminos/)
 
 ## Páginas en inglés (English version)
+Kernesys is a custom software consultancy based in Monterrey, Mexico, focused on manufacturing and logistics companies.
 The site is also available in English under /en/. Every page has a Spanish and an English version.
 - [Home](https://kernesys.com/en/): services, case studies, technologies, FAQ and contact form
 - [About us](https://kernesys.com/en/about/): mission, team, track record and methodology
