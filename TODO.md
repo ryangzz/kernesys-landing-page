@@ -33,15 +33,16 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 ## 2. Decisiones pendientes (negocio / diseño)
 
-- [x] **CTA principal en el hero**: "Platiquemos por WhatsApp" y secundaria "Enviar un mensaje" → `#contact-us` (ES y EN)
-  - [ ] Cambiar el texto del botón y del mensaje de WhatsApp cuando se defina la oferta de entrada
-- [ ] **Definir la oferta de entrada** (¿diagnóstico gratuito? ¿sesión de alcance?)
+- [x] **CTA principal en el hero**: "Agenda una reunión" (WhatsApp) y secundaria "Enviar un mensaje" → `#contact-us` (ES y EN)
+- [x] **Oferta de entrada**: reunión de reconocimiento para preparar una propuesta. Aplicada en los botones y mensajes de WhatsApp de la home, las landings y Nosotros, en el cierre de cada landing, en el primer paso del proceso, en el formulario y en la página de gracias (ES y EN)
+  - [ ] Confirmar si la reunión es sin costo; si lo es, decirlo en el hero y en los anuncios
 - [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje y CTA
 - [x] **Título y H1 con "Monterrey"**: "Software a la Medida para Manufactura y Logística en Monterrey | KERNESYS"
       (distinto del título de `/software-a-medida-monterrey/` para que la home y esa landing no compitan por la misma búsqueda)
 - [x] **Posicionamiento**: manufactura y logística, con Monterrey como mercado prioritario (título, H1, metadatos, JSON-LD y `llms.txt`)
 - [x] **Formulario B2B**: empresa, teléfono y servicio de interés (opcionales)
-  - [ ] (Opcional) Usuarios o sucursales, fecha estimada y presupuesto; cambiar el botón "Enviar" por "Solicitar diagnóstico"
+  - [x] Botón del formulario: "Solicitar reunión" / "Request a meeting"
+  - [ ] (Opcional) Usuarios o sucursales, fecha estimada y presupuesto
 - [x] **Proyectos**: la home muestra solo proyectos reales (Huasion, LabNOVA, Florería Hortensia y COEXSA)
   - [ ] Agregar problema, duración y resultado de cada uno cuando los clientes los confirmen
   - [ ] Cambiar el logo de COEXSA por una captura de su sistema
@@ -66,7 +67,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [x] `/industrias/manufactura/` y `/industrias/logistica/`
   - [x] Agregadas al `sitemap.xml` y a `llms.txt`; enlazadas desde las tarjetas de servicios de la home ("Conoce más")
   - [ ] Revisar los textos de cada landing (beneficios, preguntas frecuentes y tecnologías) antes de publicar
-  - [ ] Confirmar que el proceso de 5 pasos (diagnóstico → alcance → desarrollo por etapas → puesta en marcha → soporte) refleja cómo trabajan
+  - [x] El proceso de 5 pasos empieza con la reunión de reconocimiento (antes "Diagnóstico"), seguida de propuesta y alcance
   - [ ] Agregar casos o capturas reales a las landings que hoy no tienen (integraciones, legacy); ya tienen: manufactura, logística, WMS y móviles
   - [x] Medir los clics de WhatsApp y "Enviar un mensaje" de estas páginas (`whatsapp_click`, `contact_form_click`)
 - [ ] **`/casos-de-exito/`** con al menos 2 casos documentados (cliente o sector, problema, línea base, solución, implementación, resultado, prueba)
