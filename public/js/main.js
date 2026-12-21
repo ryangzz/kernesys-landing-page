@@ -23,7 +23,7 @@
       badEmail: 'Escribe un correo válido',
       badPhone: 'Escribe un teléfono válido',
       sending: 'Enviando…',
-      sent: '¡Gracias! Recibimos tu mensaje y te contactaremos pronto.',
+      sent: '¡Gracias! Recibimos tu mensaje y te contactaremos pronto para agendar la reunión.',
       failed: 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a contacto@kernesys.com.'
     },
     en: {
@@ -36,7 +36,7 @@
       badEmail: 'Please enter a valid email',
       badPhone: 'Please enter a valid phone number',
       sending: 'Sending…',
-      sent: 'Thank you! We received your message and will get back to you soon.',
+      sent: 'Thank you! We received your message and will get back to you soon to schedule the meeting.',
       failed: 'We couldn’t send your message. Please try again or email us at contacto@kernesys.com.'
     }
   };
