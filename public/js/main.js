@@ -267,36 +267,6 @@
     observer.observe(clientsEl);
   }
 
-  /* ===== Filtros genéricos (Tech Stack y Proyectos) ===== */
-  function initFilter(options) {
-    var buttons = $$(options.buttons);
-    var items = $$(options.items);
-    if (!buttons.length || !items.length) return;
-
-    function apply(value, initial) {
-      buttons.forEach(function (btn) {
-        var active = btn.getAttribute(options.buttonAttr) === value;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      items.forEach(function (item) {
-        var show = value === 'all' || options.matches(item, value);
-        item.hidden = !show;
-        if (show && !initial && !reduceMotion) {
-          item.classList.remove('filter-in');
-          void item.offsetWidth; // reinicia la animación
-          item.classList.add('filter-in');
-        }
-      });
-    }
-
-    buttons.forEach(function (btn) {
-      btn.setAttribute('type', 'button');
-      btn.addEventListener('click', function () { apply(btn.getAttribute(options.buttonAttr)); });
-    });
-    apply('all', true);
-  }
-
   /* ===== Pestañas del stack (Web, Escritorio, Móvil, Analítica) ===== */
   function initStackTabs() {
     var tabs = $$('.stack-tab');
@@ -448,12 +418,6 @@
     initRevealAnimations();
     initCounters();
     initStackTabs();
-    initFilter({
-      buttons: '#projects-filters .pf-btn',
-      buttonAttr: 'data-filter',
-      items: '#projects-grid .project-item',
-      matches: function (item, value) { return item.classList.contains('cat-' + value); }
-    });
     initContactForm();
     initCurrentYear();
     window.__kernesysReady = true;

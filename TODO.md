@@ -28,7 +28,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
       Cambiar a una caché corta o versionar los archivos (`styles-LTR.css?v=…`) para que los cambios lleguen a los visitantes recurrentes
 - [x] **Borrar código Vue que ya no se usa**: `src/`, `vue.config.js`, dependencias de Vue en `package.json`
       (existe respaldo en la rama `vue-backup`)
-- [ ] (Opcional) Badges de proyectos: `.project-badge` se estira a todo el ancho por el flex; agregar `align-self: flex-start`
+- [x] Badges de proyectos: `.project-badge` ya no se estira a todo el ancho
 
 ## 2. Decisiones pendientes (negocio / diseño)
 
@@ -40,7 +40,9 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 - [ ] **Posicionamiento**: elegir 2 industrias prioritarias (manufactura, logística, distribución)
 - [x] **Formulario B2B**: empresa, teléfono y servicio de interés (opcionales)
   - [ ] (Opcional) Usuarios o sucursales, fecha estimada y presupuesto; cambiar el botón "Enviar" por "Solicitar diagnóstico"
-- [ ] **Proyectos**: si son demos internas, etiquetarlas como "Demo" o "Concepto"; si son de clientes, agregar cliente o sector, problema, alcance, duración y resultado
+- [x] **Proyectos**: la home muestra solo proyectos reales (Huasion, LabNOVA, Florería Hortensia y COEXSA)
+  - [ ] Agregar problema, duración y resultado de cada uno cuando los clientes los confirmen
+  - [ ] Cambiar el logo de COEXSA por una captura de su sistema
 - [x] **Cifras de contadores**: +30 proyectos, +15 clientes, +5 migraciones
 - [x] **Tech Stack**: reducirlo al stack principal y explicar que la tecnología se elige según los requisitos
       (rehecho como 4 pestañas para perfiles no técnicos: Web, Escritorio, Móvil, Analítica e IA)
