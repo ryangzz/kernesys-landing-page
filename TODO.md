@@ -35,7 +35,8 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 - [x] **CTA principal en el hero**: "Agenda una reunión" (WhatsApp) y secundaria "Enviar un mensaje" → `#contact-us` (ES y EN)
 - [x] **Oferta de entrada**: reunión de reconocimiento para preparar una propuesta. Aplicada en los botones y mensajes de WhatsApp de la home, las landings y Nosotros, en el cierre de cada landing, en el primer paso del proceso, en el formulario y en la página de gracias (ES y EN)
-  - [ ] Confirmar si la reunión es sin costo; si lo es, decirlo en el hero y en los anuncios
+  - [x] La reunión es sin costo: dicho en la nota del hero (ES y EN)
+  - [ ] Decirlo también en los anuncios y, si se quiere, en las landings
 - [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje y CTA
 - [x] **Título y H1 con "Monterrey"**: "Software a la Medida para Manufactura y Logística en Monterrey | KERNESYS"
       (distinto del título de `/software-a-medida-monterrey/` para que la home y esa landing no compitan por la misma búsqueda)
