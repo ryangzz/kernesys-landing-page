@@ -2,8 +2,8 @@
    Google Analytics 4 (G-KST4F9BKCN)
    - Solo mide en kernesys.com: los deploy previews de Netlify
      y las pruebas locales no ensucian los reportes.
-   - gtag.js se descarga cuando la página ya terminó de cargar
-     (en un momento libre), para no afectar la velocidad.
+   - gtag.js se descarga con la primera interacción o 5 s después del load
+     (ver abajo), para no afectar la velocidad.
      Lo que ocurra antes se guarda en dataLayer y se envía después.
    - Eventos:
        generate_lead       formulario enviado con éxito (en /gracias/ y /en/thank-you/)
@@ -24,8 +24,9 @@
   gtag('config', ID);
 
   /* ===== Formulario enviado: main.js deja una marca antes de ir a la página de gracias ===== */
+  var lead = null;
   try {
-    var lead = window.sessionStorage.getItem('kx_lead');
+    lead = window.sessionStorage.getItem('kx_lead');
     if (lead !== null) {
       window.sessionStorage.removeItem('kx_lead');
       gtag('event', 'generate_lead', { form_name: 'contacto', service: lead || '(sin especificar)' });
@@ -48,17 +49,30 @@
     if (name) gtag('event', name, { link_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 100) });
   }, true);
 
-  /* ===== Carga diferida de gtag.js ===== */
+  /* ===== Carga diferida de gtag.js =====
+     Se descarga con la primera interacción (scroll, toque, tecla o mouse) o 5 s después
+     del load, lo que ocurra primero, para que no compita con el arranque de la página.
+     Si hay un envío del formulario pendiente de medir, se carga en cuanto termina el load. */
+  var loaded = false;
+  var TRIGGERS = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
   function loadGtag() {
+    if (loaded) return;
+    loaded = true;
+    TRIGGERS.forEach(function (t) { window.removeEventListener(t, loadSoon, true); });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
   }
-  function whenIdle() {
-    if (window.requestIdleCallback) window.requestIdleCallback(loadGtag, { timeout: 3000 });
+  function loadSoon() {
+    if (window.requestIdleCallback) window.requestIdleCallback(loadGtag, { timeout: 2000 });
     else window.setTimeout(loadGtag, 1);
   }
-  if (document.readyState === 'complete') whenIdle();
-  else window.addEventListener('load', whenIdle);
+  function afterLoad() {
+    if (lead !== null) return loadSoon();
+    TRIGGERS.forEach(function (t) { window.addEventListener(t, loadSoon, { capture: true, passive: true, once: true }); });
+    window.setTimeout(loadSoon, 5000);
+  }
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad);
 })();
