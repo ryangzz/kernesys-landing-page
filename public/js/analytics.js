@@ -12,6 +12,58 @@
        email_click         clic en un enlace mailto:
        contact_form_click  clic en un enlace al formulario (#contact-us)
    ========================================================= */
+
+/* =========================================================
+   Origen de la visita (para el formulario de contacto)
+   - Guarda en localStorage ('kx_src', 90 días) de dónde llegó la persona:
+     parámetros UTM, identificadores de clic de anuncios (gclid, fbclid…),
+     sitio de referencia y primera página que vio.
+   - Modelo "último clic no directo": una visita con UTM, clic de anuncio
+     o sitio externo reemplaza lo guardado; una visita directa no lo borra.
+   - Corre en todas las páginas y en cualquier dominio (no envía nada);
+     main.js lo agrega al formulario solo cuando la persona lo envía.
+   ========================================================= */
+(function () {
+  var KEY = 'kx_src';
+  var MAX_AGE = 90 * 24 * 60 * 60 * 1000;
+  var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+    'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'li_fat_id'];
+
+  function bareHost(h) { return (h || '').toLowerCase().replace(/^www\./, ''); }
+
+  try {
+    var store = window.localStorage;
+    var saved = null;
+    try { saved = JSON.parse(store.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    if (saved && !(Date.now() - saved.ts < MAX_AGE)) saved = null;
+
+    var query = new URLSearchParams(window.location.search);
+    var found = {};
+    var hasCampaign = false;
+    PARAMS.forEach(function (p) {
+      var v = query.get(p);
+      if (v) { found[p] = v.slice(0, 150); hasCampaign = true; }
+    });
+
+    var referrer = '';
+    if (document.referrer) {
+      try {
+        var ref = new URL(document.referrer);
+        // Solo origen y ruta: la query de otro sitio puede traer datos personales.
+        if (bareHost(ref.hostname) !== bareHost(window.location.hostname)) referrer = (ref.origin + ref.pathname).slice(0, 200);
+      } catch (e) { /* referrer inválido */ }
+    }
+
+    if (hasCampaign || referrer || !saved) {
+      var record = found;
+      record.ts = Date.now();
+      record.landing_page = window.location.pathname;
+      if (referrer) record.referrer = referrer;
+      store.setItem(KEY, JSON.stringify(record));
+    }
+  } catch (e) { /* localStorage bloqueado: el formulario se envía sin origen */ }
+})();
+
 (function () {
   var ID = 'G-KST4F9BKCN';
   var host = window.location.hostname;

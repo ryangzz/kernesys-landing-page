@@ -296,6 +296,47 @@
     });
   }
 
+  /* ===== Origen del lead =====
+     analytics.js guarda en localStorage ('kx_src') de dónde llegó la visita
+     (UTM, clic de anuncio, sitio de referencia y primera página vista).
+     Devuelve esos campos más un resumen en lead_source, con la convención
+     "fuente / medio" de Google Analytics, para filtrar los leads por canal. */
+  var SEARCH_ENGINES = /(^|\.)(google|bing|yahoo|duckduckgo|ecosia|yandex|baidu)\./;
+
+  function leadSource() {
+    var src = null;
+    try { src = JSON.parse(window.localStorage.getItem('kx_src') || 'null'); } catch (e) { src = null; }
+    if (!src) return {};
+
+    var out = {};
+    var summary;
+    var refHost = '';
+    if (src.referrer) {
+      try { refHost = new URL(src.referrer).hostname.replace(/^www\./, ''); } catch (e) { refHost = ''; }
+    }
+    if (src.utm_source) summary = src.utm_source + ' / ' + (src.utm_medium || '(not set)');
+    else if (src.gclid || src.gbraid || src.wbraid) summary = 'google / cpc';
+    else if (src.msclkid) summary = 'bing / cpc';
+    else if (src.li_fat_id) summary = 'linkedin / paid';
+    else if (src.fbclid) summary = 'facebook / social';
+    else if (refHost) {
+      var engine = ('.' + refHost).match(SEARCH_ENGINES);
+      summary = engine ? engine[2] + ' / organic' : refHost + ' / referral';
+    }
+    else summary = '(direct) / (none)';
+
+    out.lead_source = summary;
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+      'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'li_fat_id', 'referrer', 'landing_page'
+    ].forEach(function (key) { if (src[key]) out[key] = String(src[key]); });
+    if (src.ts) {
+      // Fecha local (no UTC) de la visita que dejó este origen.
+      var d = new Date(src.ts);
+      out.source_date = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    return out;
+  }
+
   /* ===== Formulario de contacto (Web3Forms vía fetch) ===== */
   function initContactForm() {
     var form = $('#contact-us-form');
@@ -379,6 +420,9 @@
       var payload = {};
       // Los campos opcionales vacíos no se envían.
       new FormData(form).forEach(function (value, key) { if (value !== '') payload[key] = value; });
+      // Origen de la visita (lo guarda analytics.js): llega en el correo junto al mensaje.
+      var source = leadSource();
+      Object.keys(source).forEach(function (key) { payload[key] = source[key]; });
 
       setLoading(true);
       fetch(form.getAttribute('action'), {
