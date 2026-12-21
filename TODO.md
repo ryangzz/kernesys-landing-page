@@ -26,8 +26,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 - [x] **"Empresa mexicana desde 2019" visible en Nosotros** (hoy solo aparece en la FAQ)
 - [x] **Enlace a WhatsApp en el footer**, junto al teléfono y el correo
 - [x] **Imágenes sin WebP**: `LogoLabNova.png` y otras que solo existen en PNG
-- [ ] **Caché de CSS/JS**: `netlify.toml` usa `max-age=31536000, immutable` en archivos sin hash.
-      Cambiar a una caché corta o versionar los archivos (`styles-LTR.css?v=…`) para que los cambios lleguen a los visitantes recurrentes
+- [x] **Caché de CSS/JS**: los archivos se versionan con `?v=AAAAMMDD` en todas las páginas (regla en `CLAUDE.md`)
 - [x] **Borrar código Vue que ya no se usa**: `src/`, `vue.config.js`, dependencias de Vue en `package.json`
       (existe respaldo en la rama `vue-backup`)
 - [x] Badges de proyectos: `.project-badge` ya no se estira a todo el ancho
@@ -100,14 +99,14 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 - [ ] **Revisar el Aviso de Privacidad** (y su versión en inglés, `/en/privacy/`):
   - [x] Google Analytics instalado; la sección de cookies describe qué mide, la cookie `_ga`, la retención de 14 meses y cómo desactivarlo
-  - [ ] Los datos del formulario los procesa Web3Forms (tercero); mencionarlo
+  - [x] Los datos del formulario los procesa Web3Forms (tercero); mencionado en "Compartición de datos"
   - [ ] Agregar la identidad y el domicilio del responsable, como exige la LFPDPPP
 - [ ] Confirmar el código postal del JSON-LD (`64000`) o quitarlo
 
 ## 5. Fuera del código (configuración y marketing)
 
-- [ ] **Netlify**: verificar una sola redirección HTTP→HTTPS y www/sin www (dominio principal: `www.kernesys.com`)
-- [ ] **Search Console**: verificar el dominio, enviar `sitemap.xml` y revisar la indexación
+- [x] **Netlify**: dominio principal `kernesys.com`; `www` y HTTP redirigen con 301 y todas las URLs absolutas del sitio usan `https://kernesys.com`
+- [ ] **Search Console**: usar una propiedad de Dominio (`kernesys.com`) o de prefijo `https://kernesys.com/`, reenviar `sitemap.xml` y revisar la indexación
 - [ ] **Validar datos estructurados** en la prueba de resultados enriquecidos de Google
 - [x] **Lighthouse** en móvil y escritorio: LCP ~2 s y CLS 0 en laboratorio
   - [ ] Revisar el INP con datos reales de visitantes en Search Console (Core Web Vitals)
