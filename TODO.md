@@ -105,7 +105,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 ## 5. Fuera del código (configuración y marketing)
 
-- [x] **Netlify**: dominio principal `kernesys.com`; `www` y HTTP redirigen con 301 y todas las URLs absolutas del sitio usan `https://kernesys.com`
+- [x] **Netlify**: dominio principal `kernesys.com`; `www` y HTTP redirigen con 301 y todas las URLs absolutas del sitio usan `https://kernesys.com`. `http://www.kernesys.com` hace dos saltos (Netlify fuerza HTTPS antes de las reglas de `netlify.toml`; una regla ahí no lo cambia); no afecta el SEO porque nada enlaza a esa URL
 - [ ] **Search Console**: usar una propiedad de Dominio (`kernesys.com`) o de prefijo `https://kernesys.com/`, reenviar `sitemap.xml` y revisar la indexación
 - [ ] **Validar datos estructurados** en la prueba de resultados enriquecidos de Google
 - [x] **Lighthouse** en móvil y escritorio: LCP ~2 s y CLS 0 en laboratorio
