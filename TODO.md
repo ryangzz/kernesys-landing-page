@@ -14,7 +14,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [x] Evento: clic en teléfono (`phone_click`)
   - [x] Evento: clic en correo (`email_click`)
   - [x] Agregar los dominios de GA4/GTM a la CSP en `netlify.toml`
-  - [ ] En GA4: marcar `generate_lead` como evento clave cuando aparezca (Administrar → Eventos)
+  - [x] En GA4: `generate_lead`, `whatsapp_click` y `phone_click` son eventos clave (sin valor, recuento "una vez por evento"). Probado en producción el 2026-12-20: el sitio envía los tres a la propiedad correcta
   - [ ] En GA4: crear la dimensión personalizada `service` (alcance: evento) para ver qué servicio piden
 - [x] **Página `/gracias/`** después de enviar el formulario (evento de conversión para Google Ads), con `noindex`
 - [x] **Quitar promesas absolutas** del texto visible:
@@ -35,7 +35,8 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 - [x] **CTA principal en el hero**: "Agenda una reunión" (WhatsApp) y secundaria "Enviar un mensaje" → `#contact-us` (ES y EN)
 - [x] **Oferta de entrada**: reunión de reconocimiento para preparar una propuesta. Aplicada en los botones y mensajes de WhatsApp de la home, las landings y Nosotros, en el cierre de cada landing, en el primer paso del proceso, en el formulario y en la página de gracias (ES y EN)
-  - [ ] Confirmar si la reunión es sin costo; si lo es, decirlo en el hero y en los anuncios
+  - [x] La reunión es sin costo: dicho en la nota del hero (ES y EN)
+  - [ ] Decirlo también en los anuncios y, si se quiere, en las landings
 - [x] **Reemplazar el carrusel por un hero estático** con un solo mensaje y CTA
 - [x] **Título y H1 con "Monterrey"**: "Software a la Medida para Manufactura y Logística en Monterrey | KERNESYS"
       (distinto del título de `/software-a-medida-monterrey/` para que la home y esa landing no compitan por la misma búsqueda)
