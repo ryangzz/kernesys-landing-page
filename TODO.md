@@ -8,12 +8,14 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 
 ## 1. Código (se puede hacer sin decisiones de negocio)
 
-- [ ] **Medición de conversiones** — instalar GA4 o Google Tag Manager *(requiere ID de GA4/GTM)*
-  - [ ] Evento: formulario enviado con éxito
-  - [ ] Evento: clic en WhatsApp (botón flotante y footer)
-  - [ ] Evento: clic en teléfono (`tel:`)
-  - [ ] Evento: clic en correo (`mailto:`)
-  - [ ] Agregar los dominios de GA4/GTM a la CSP en `netlify.toml` si hace falta
+- [x] **Medición de conversiones** — GA4 `G-KST4F9BKCN` en las 28 páginas (`js/analytics.js`, carga diferida, solo en kernesys.com)
+  - [x] Evento: formulario enviado con éxito (`generate_lead`, con el servicio de interés)
+  - [x] Evento: clic en WhatsApp (`whatsapp_click`)
+  - [x] Evento: clic en teléfono (`phone_click`)
+  - [x] Evento: clic en correo (`email_click`)
+  - [x] Agregar los dominios de GA4/GTM a la CSP en `netlify.toml`
+  - [ ] En GA4: marcar `generate_lead` como evento clave cuando aparezca (Administrar → Eventos)
+  - [ ] En GA4: crear la dimensión personalizada `service` (alcance: evento) para ver qué servicio piden
 - [x] **Página `/gracias/`** después de enviar el formulario (evento de conversión para Google Ads), con `noindex`
 - [x] **Quitar promesas absolutas** del texto visible:
   - [x] "adaptados al 100%" / "la solución exacta que necesitas" (Software a la medida)
@@ -66,7 +68,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
   - [ ] Revisar los textos de cada landing (beneficios, preguntas frecuentes y tecnologías) antes de publicar
   - [ ] Confirmar que el proceso de 5 pasos (diagnóstico → alcance → desarrollo por etapas → puesta en marcha → soporte) refleja cómo trabajan
   - [ ] Agregar casos o capturas reales a las landings que hoy no tienen (integraciones, legacy); ya tienen: manufactura, logística, WMS y móviles
-  - [ ] Cuando exista `/gracias/` y GA4, medir los clics de WhatsApp y "Enviar un mensaje" de estas páginas
+  - [x] Medir los clics de WhatsApp y "Enviar un mensaje" de estas páginas (`whatsapp_click`, `contact_form_click`)
 - [ ] **`/casos-de-exito/`** con al menos 2 casos documentados (cliente o sector, problema, línea base, solución, implementación, resultado, prueba)
 - [x] **`/nosotros/`**: equipo, trayectoria y metodología
       (misión, principios, equipo por perfiles, trayectoria, clientes y casos, metodología; enlazada desde la home, las landings, `sitemap.xml` y `llms.txt`)
@@ -97,7 +99,7 @@ formulario AJAX, páginas legales, 404, contadores visibles, un solo H1 y FAQ vi
 ## 4. Legal
 
 - [ ] **Revisar el Aviso de Privacidad** (y su versión en inglés, `/en/privacy/`):
-  - [ ] Dice que se usa Google Analytics, pero hoy no está instalado (corregir o instalarlo)
+  - [x] Google Analytics instalado; la sección de cookies describe qué mide, la cookie `_ga`, la retención de 14 meses y cómo desactivarlo
   - [ ] Los datos del formulario los procesa Web3Forms (tercero); mencionarlo
   - [ ] Agregar la identidad y el domicilio del responsable, como exige la LFPDPPP
 - [ ] Confirmar el código postal del JSON-LD (`64000`) o quitarlo

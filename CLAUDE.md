@@ -47,6 +47,10 @@ Las páginas con `noindex` (gracias y 404) no van en `sitemap.xml` ni en `llms.t
 
 `public/js/main.js` toma sus textos de `STRINGS.es` o `STRINGS.en` según el `<html lang>` de la página. Todo texto nuevo va en los dos idiomas.
 
+### Google Analytics
+
+Todas las páginas (ES y EN) cargan `/js/analytics.js` antes de `</head>`. Toda página nueva debe cargarlo también. Solo mide en kernesys.com.
+
 ### Caché de CSS y JS
 
-`netlify.toml` sirve `/css/*` y `/js/*` con caché `immutable` de un año. Si cambias `css/landing.css`, `css/styles-LTR.css` o `js/main.js`, actualiza el parámetro `?v=AAAAMMDD` en **todas** las páginas que los cargan (ES y EN); si no, los visitantes recurrentes no verán el cambio.
+`netlify.toml` sirve `/css/*` y `/js/*` con caché `immutable` de un año. Si cambias `css/landing.css`, `css/styles-LTR.css`, `js/main.js` o `js/analytics.js`, actualiza el parámetro `?v=AAAAMMDD` en **todas** las páginas que los cargan (ES y EN); si no, los visitantes recurrentes no verán el cambio.

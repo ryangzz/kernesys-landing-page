@@ -397,7 +397,11 @@
           showStatus(txt.sent, 'success');
           // Página de gracias: permite medir el envío como conversión.
           var thanksUrl = form.getAttribute('data-thanks');
-          if (thanksUrl) window.location.assign(thanksUrl);
+          if (thanksUrl) {
+            // analytics.js lee esta marca en la página de gracias y registra generate_lead.
+            try { window.sessionStorage.setItem('kx_lead', payload.service || ''); } catch (e) { /* sin sessionStorage */ }
+            window.location.assign(thanksUrl);
+          }
         })
         .catch(function () {
           showStatus(txt.failed, 'error');
